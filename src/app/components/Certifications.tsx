@@ -1,8 +1,9 @@
 'use client';
+
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { Award, ArrowUpRight } from 'lucide-react';
+import { Award, CheckCircle2 } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
 	gsap.registerPlugin(ScrollTrigger);
@@ -43,54 +44,56 @@ export default function CertificationsSection() {
 		<section
 			id="certifications"
 			ref={sectionRef}
-			className="relative py-20 bg-coffeeBean/70 backdrop-blur-[2px] text-cornsilk/80 border-t-4 border-royalGold bg-[repeating-linear-gradient(45deg,rgba(243,233,214,0.02)_0px,rgba(243,233,214,0.02)_1px,transparent_1px,transparent_14px)]"
+			className="relative py-20 px-6 max-w-6xl mx-auto bg-[repeating-linear-gradient(45deg,rgba(243,233,214,0.025)_0px,rgba(243,233,214,0.025)_1px,transparent_1px,transparent_14px)]"
 		>
-			<div className="max-w-4xl mx-auto px-6">
-				{/* Header — ledger stamp style, matches the other sections */}
-				<div className="flex items-end justify-between gap-4 mb-16 border-b-4 border-royalGold pb-4">
-					<div className="flex items-center gap-4">
-						<div className="p-3 border-2 border-cornsilk/30 bg-charcoalBrown rotate-2">
-							<Award className="w-6 h-6 text-royalGold" />
-						</div>
-						<div>
-							<h2 className="font-mono text-2xl md:text-4xl font-black uppercase tracking-tight text-cornsilk">
-								Runes<span className="text-royalGold">.</span>of Qualification
-							</h2>
-							<p className="text-xs md:text-sm text-cornsilk/50 font-mono uppercase tracking-[0.2em] mt-1">
-								§ Sealed credentials &amp; completed rites
-							</p>
-						</div>
+			{/* Header — matches Experience, Projects, and Skills */}
+			<div className="flex items-end justify-between gap-4 mb-16 border-b-4 border-royalGold pb-4">
+				<div className="flex items-center gap-4">
+					<div className="p-3 border-2 border-cornsilk/30 bg-charcoalBrown rotate-2 shadow-[3px_3px_0_0_rgba(0,0,0,0.85)]">
+						<Award className="w-6 h-6 text-royalGold" aria-hidden="true" />
 					</div>
-					<span className="hidden sm:inline-block font-mono text-xs uppercase tracking-widest text-charcoalBrown bg-royalGold px-3 py-1 -rotate-2 shrink-0">
-						Final Ledger
-					</span>
+					<div>
+						<h2 className="font-mono text-2xl md:text-4xl font-black uppercase tracking-tight text-cornsilk">
+							Certificates<span className="text-royalGold">.</span>&amp; Training
+						</h2>
+						<p className="text-xs md:text-sm text-drySage font-mono uppercase tracking-[0.18em] mt-1">
+							§ Completed Courses &amp; Verified Credentials
+						</p>
+					</div>
 				</div>
+				<span className="hidden sm:inline-block font-mono text-xs font-bold uppercase tracking-widest text-charcoalBrown bg-royalGold px-3 py-1 -rotate-2 shrink-0 border-2 border-[#181615]">
+					{CERTIFICATIONS.length} Records
+				</span>
+			</div>
 
-				{/* Ledger index — bordered rows, hard-offset shadow like the other stamped blocks */}
-				<div className="relative bg-charcoalBrown border-2 border-cornsilk/20 shadow-[8px_8px_0_0_rgba(0,0,0,0.85)] overflow-hidden">
+			{/* Ledger index */}
+			<div className="relative bg-charcoalBrown/95 border-2 border-cornsilk/25 shadow-[8px_8px_0_0_rgba(0,0,0,0.85)] overflow-hidden">
+				<ul className="divide-y-2 divide-dashed divide-cornsilk/15">
 					{CERTIFICATIONS.map((cert, idx) => (
-						<div
+						<li
 							key={cert}
 							data-cert-row
-							className={`flex items-center justify-between gap-4 px-5 md:px-6 py-4 hover:bg-royalGold/10 transition-colors duration-200 cursor-default group ${idx !== CERTIFICATIONS.length - 1 ? 'border-b-2 border-dashed border-cornsilk/15' : ''
-								}`}
+							className="flex items-center justify-between gap-4 px-5 md:px-6 py-4 hover:bg-coffeeBean/55 transition-colors duration-200 group"
 						>
-							<div className="flex items-baseline gap-4 min-w-0">
-								<span className="font-mono text-xs text-mutedTeal shrink-0 w-8 border border-cornsilk/20 text-center py-0.5 bg-coffeeBean">
+							<div className="flex items-center gap-4 min-w-0">
+								<span className="font-mono text-xs text-royalGold shrink-0 w-9 border-2 border-cornsilk/25 text-center py-0.5 bg-coffeeBean">
 									{String(idx + 1).padStart(2, '0')}
 								</span>
-								<p className="font-mono text-sm font-medium uppercase tracking-wide text-cornsilk group-hover:text-royalGold transition-colors duration-200 truncate">
+								<p className="font-mono text-sm font-medium uppercase tracking-wide text-cornsilk/90 group-hover:text-royalGold transition-colors duration-200">
 									{cert}
 								</p>
 							</div>
-							<ArrowUpRight className="w-4 h-4 text-cornsilk/30 group-hover:text-royalGold shrink-0 transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-200" />
-						</div>
+							<span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-widest text-mutedTeal shrink-0">
+								<CheckCircle2 className="w-4 h-4 text-mutedTeal" aria-hidden="true" />
+								<span className="hidden sm:inline">Completed</span>
+							</span>
+						</li>
 					))}
+				</ul>
 
-					{/* Corner rivet accents */}
-					<span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-cornsilk/20 rounded-full" />
-					<span className="absolute bottom-1.5 left-1.5 w-1.5 h-1.5 bg-cornsilk/20 rounded-full" />
-				</div>
+				{/* Corner brass rivet accents */}
+				<span className="absolute top-1.5 right-1.5 w-1.5 h-1.5 bg-royalGold/60 rounded-full" aria-hidden="true" />
+				<span className="absolute bottom-1.5 left-1.5 w-1.5 h-1.5 bg-royalGold/60 rounded-full" aria-hidden="true" />
 			</div>
 		</section>
 	);
